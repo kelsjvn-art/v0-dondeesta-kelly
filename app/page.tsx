@@ -150,7 +150,7 @@ function StatsSection() {
           {isEn ? "VISUAL EVIDENCE" : "EVIDENCIA VISUAL"}
         </p>
 
-        {/* Carrusel con imágenes ampliadas a tamaño legible */}
+        {/* Carrusel con imágenes ajustadas para mostrar bordes completos sin cortes */}
         <div className="relative max-w-5xl mx-auto flex items-center justify-center gap-3">
           <button
             onClick={handlePrev}
@@ -165,13 +165,13 @@ function StatsSection() {
             {visibleImages.map((src, idx) => (
               <div 
                 key={idx} 
-                className="relative aspect-[9/18.5] rounded-2xl overflow-hidden border shadow-sm bg-card/10"
+                className="relative aspect-[9/19] rounded-2xl overflow-hidden border shadow-sm bg-card/10"
               >
                 <Image
                   src={src}
                   alt={`Estadística ${idx + 1}`}
                   fill
-                  className="object-cover"
+                  className="object-contain p-1"
                 />
               </div>
             ))}
