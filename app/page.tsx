@@ -65,9 +65,7 @@ function StatsSection() {
   ]
 
   const totalImages = statsImages.length
-  const maxIndex = totalImages - 3 // Para mostrar 3 fotos sin salir del rango
 
-  // Navegación con límite finito (no perpetuo)
   const handlePrev = () => {
     if (currentIndex > 0) {
       setCurrentIndex((prev) => prev - 1)
@@ -75,19 +73,16 @@ function StatsSection() {
   }
 
   const handleNext = () => {
-    if (currentIndex < maxIndex) {
+    if (currentIndex < totalImages - 1) {
       setCurrentIndex((prev) => prev + 1)
     }
   }
 
-  // Toma 3 fotos estáticas según el índice actual
-  const visibleImages = statsImages.slice(currentIndex, currentIndex + 3)
-
   return (
-    <section id="stats" className="py-10 md:py-14 px-6 bg-background">
+    <section id="stats" className="py-10 md:py-14 px-4 sm:px-6 bg-background">
       <div className="max-w-6xl mx-auto text-center">
         
-        {/* Encabezado compacto */}
+        {/* Encabezado */}
         <p className="text-primary text-[10px] tracking-[0.2em] uppercase mb-1 font-medium">
           {isEn ? "RESULTS" : "RESULTADOS"}
         </p>
@@ -98,13 +93,13 @@ function StatsSection() {
           {isEn ? "In the last 30 days" : "En los últimos 30 días"}
         </p>
 
-        {/* Tarjetas de métricas compactas */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 mb-2.5 max-w-3xl mx-auto">
+        {/* Tarjetas de métricas compactas (en móvil 2 columnas para no hacer la lista tan larga) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 md:gap-2.5 mb-2.5 max-w-3xl mx-auto">
           <div className="py-2.5 px-3 rounded-lg border bg-card/30 shadow-2xs">
             <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
               5,796,984+
             </span>
-            <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
+            <span className="text-[8px] sm:text-[9px] tracking-wider uppercase text-muted-foreground block">
               {isEn ? "VIEWS" : "VISUALIZACIONES"}
             </span>
           </div>
@@ -113,27 +108,27 @@ function StatsSection() {
             <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
               3,232,066+
             </span>
-            <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
+            <span className="text-[8px] sm:text-[9px] tracking-wider uppercase text-muted-foreground block">
               {isEn ? "ACCOUNTS REACHED" : "CUENTAS ALCANZADAS"}
             </span>
           </div>
 
-          <div className="py-2.5 px-3 rounded-lg border bg-card/30 shadow-2xs">
+          <div className="py-2.5 px-3 rounded-lg border bg-card/30 shadow-2xs col-span-2 sm:col-span-1">
             <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
               561,067+
             </span>
-            <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
+            <span className="text-[8px] sm:text-[9px] tracking-wider uppercase text-muted-foreground block">
               {isEn ? "INTERACTIONS" : "INTERACCIONES"}
             </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-w-sm mx-auto mb-8">
+        <div className="grid grid-cols-2 gap-2 md:gap-2.5 max-w-xs sm:max-w-sm mx-auto mb-8">
           <div className="py-2.5 px-3 rounded-lg border bg-card/30 shadow-2xs">
             <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
               134,583
             </span>
-            <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
+            <span className="text-[8px] sm:text-[9px] tracking-wider uppercase text-muted-foreground block">
               {isEn ? "TOTAL FOLLOWERS" : "SEGUIDORES TOTALES"}
             </span>
           </div>
@@ -142,7 +137,7 @@ function StatsSection() {
             <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
               +1,316
             </span>
-            <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
+            <span className="text-[8px] sm:text-[9px] tracking-wider uppercase text-muted-foreground block">
               {isEn ? "NET FOLLOWERS" : "SEGUIDORES NETOS"}
             </span>
           </div>
@@ -153,52 +148,60 @@ function StatsSection() {
           {isEn ? "VISUAL EVIDENCE" : "EVIDENCIA VISUAL"}
         </p>
 
-        {/* Carrusel No Perpetuo */}
-        <div className="relative max-w-5xl mx-auto flex items-center justify-center gap-3">
+        {/* Carrusel adaptable para Móvil y Desktop */}
+        <div className="relative max-w-5xl mx-auto flex items-center justify-center gap-2 sm:gap-3">
           
-          {/* Botón Izquierda con deshabilitación cuando está al inicio */}
+          {/* Botón Izquierda */}
           <button
             onClick={handlePrev}
             disabled={currentIndex === 0}
             type="button"
-            className="p-2.5 rounded-full border bg-background shadow-sm hover:bg-accent transition-colors z-10 flex-shrink-0 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="p-2 sm:p-2.5 rounded-full border bg-background shadow-sm hover:bg-accent transition-colors z-10 flex-shrink-0 disabled:opacity-30 disabled:cursor-not-allowed"
             aria-label="Anterior"
           >
             <ChevronLeft className="w-5 h-5 text-foreground" />
           </button>
 
-          {/* Grid de Imágenes con efecto de zoom (hover:scale-105) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5 w-full">
-            {visibleImages.map((src, idx) => (
-              <div 
-                key={idx} 
-                className="relative aspect-[9/18.5] rounded-2xl overflow-hidden border border-border/80 shadow-md bg-black group cursor-pointer"
-              >
-                <Image
-                  src={src}
-                  alt={`Estadística ${currentIndex + idx + 1}`}
-                  fill
-                  className="object-cover rounded-2xl transition-transform duration-500 ease-out group-hover:scale-105"
-                />
-              </div>
-            ))}
+          {/* Galería: Muestra 1 foto en Móvil y 3 fotos en Pantalla Grande */}
+          <div className="w-full max-w-[280px] sm:max-w-none grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5">
+            {statsImages.map((src, idx) => {
+              // En pantallas grandes se muestran 3 activas a la vez. En móvil solo la activa.
+              const isVisibleInDesktop = idx >= currentIndex && idx < currentIndex + 3
+              const isVisibleInMobile = idx === currentIndex
+
+              return (
+                <div 
+                  key={idx} 
+                  className={`relative aspect-[9/18.5] rounded-2xl overflow-hidden border border-border/80 shadow-md bg-black group cursor-pointer ${
+                    isVisibleInMobile ? "block" : "hidden sm:block"
+                  } ${isVisibleInDesktop ? "sm:block" : "sm:hidden"}`}
+                >
+                  <Image
+                    src={src}
+                    alt={`Estadística ${idx + 1}`}
+                    fill
+                    className="object-cover rounded-2xl transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </div>
+              )
+            })}
           </div>
 
-          {/* Botón Derecha con deshabilitación cuando llega al final */}
+          {/* Botón Derecha */}
           <button
             onClick={handleNext}
-            disabled={currentIndex >= maxIndex}
+            disabled={currentIndex >= totalImages - 1}
             type="button"
-            className="p-2.5 rounded-full border bg-background shadow-sm hover:bg-accent transition-colors z-10 flex-shrink-0 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="p-2 sm:p-2.5 rounded-full border bg-background shadow-sm hover:bg-accent transition-colors z-10 flex-shrink-0 disabled:opacity-30 disabled:cursor-not-allowed"
             aria-label="Siguiente"
           >
             <ChevronRight className="w-5 h-5 text-foreground" />
           </button>
         </div>
 
-        {/* Indicador de número de imágenes */}
+        {/* Indicador de imágenes en Móvil y Desktop */}
         <p className="text-[11px] text-muted-foreground mt-4">
-          {isEn ? "Images" : "Imágenes"} {currentIndex + 1} - {currentIndex + visibleImages.length} {isEn ? "of" : "de"} {totalImages}
+          {isEn ? "Image" : "Imagen"} {currentIndex + 1} {isEn ? "of" : "de"} {totalImages}
         </p>
 
       </div>
