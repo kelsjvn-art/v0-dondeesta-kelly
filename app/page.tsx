@@ -65,20 +65,23 @@ function StatsSection() {
   ]
 
   const totalImages = statsImages.length
+  const maxIndex = totalImages - 3 // Para mostrar 3 fotos sin salir del rango
 
+  // Navegación con límite finito (no perpetuo)
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? totalImages - 1 : prev - 1))
+    if (currentIndex > 0) {
+      setCurrentIndex((prev) => prev - 1)
+    }
   }
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev === totalImages - 1 ? 0 : prev + 1))
+    if (currentIndex < maxIndex) {
+      setCurrentIndex((prev) => prev + 1)
+    }
   }
 
-  const visibleImages = [
-    statsImages[currentIndex % totalImages],
-    statsImages[(currentIndex + 1) % totalImages],
-    statsImages[(currentIndex + 2) % totalImages],
-  ]
+  // Toma 3 fotos estáticas según el índice actual
+  const visibleImages = statsImages.slice(currentIndex, currentIndex + 3)
 
   return (
     <section id="stats" className="py-10 md:py-14 px-6 bg-background">
@@ -95,7 +98,7 @@ function StatsSection() {
           {isEn ? "In the last 30 days" : "En los últimos 30 días"}
         </p>
 
-        {/* Tarjetas con los nuevos datos actualizados */}
+        {/* Tarjetas de métricas compactas */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 mb-2.5 max-w-3xl mx-auto">
           <div className="py-2.5 px-3 rounded-lg border bg-card/30 shadow-2xs">
             <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
@@ -150,45 +153,52 @@ function StatsSection() {
           {isEn ? "VISUAL EVIDENCE" : "EVIDENCIA VISUAL"}
         </p>
 
-        {/* Carrusel con ajuste de borde limpio */}
+        {/* Carrusel No Perpetuo */}
         <div className="relative max-w-5xl mx-auto flex items-center justify-center gap-3">
+          
+          {/* Botón Izquierda con deshabilitación cuando está al inicio */}
           <button
             onClick={handlePrev}
+            disabled={currentIndex === 0}
             type="button"
-            className="p-2.5 rounded-full border bg-background shadow-xs hover:bg-accent transition-colors z-10 flex-shrink-0"
+            className="p-2.5 rounded-full border bg-background shadow-sm hover:bg-accent transition-colors z-10 flex-shrink-0 disabled:opacity-30 disabled:cursor-not-allowed"
             aria-label="Anterior"
           >
             <ChevronLeft className="w-5 h-5 text-foreground" />
           </button>
 
+          {/* Grid de Imágenes con efecto de zoom (hover:scale-105) */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5 w-full">
             {visibleImages.map((src, idx) => (
               <div 
                 key={idx} 
-                className="relative aspect-[9/18.5] rounded-2xl overflow-hidden border border-border/80 shadow-md bg-black"
+                className="relative aspect-[9/18.5] rounded-2xl overflow-hidden border border-border/80 shadow-md bg-black group cursor-pointer"
               >
                 <Image
                   src={src}
-                  alt={`Estadística ${idx + 1}`}
+                  alt={`Estadística ${currentIndex + idx + 1}`}
                   fill
-                  className="object-cover rounded-2xl"
+                  className="object-cover rounded-2xl transition-transform duration-500 ease-out group-hover:scale-105"
                 />
               </div>
             ))}
           </div>
 
+          {/* Botón Derecha con deshabilitación cuando llega al final */}
           <button
             onClick={handleNext}
+            disabled={currentIndex >= maxIndex}
             type="button"
-            className="p-2.5 rounded-full border bg-background shadow-xs hover:bg-accent transition-colors z-10 flex-shrink-0"
+            className="p-2.5 rounded-full border bg-background shadow-sm hover:bg-accent transition-colors z-10 flex-shrink-0 disabled:opacity-30 disabled:cursor-not-allowed"
             aria-label="Siguiente"
           >
             <ChevronRight className="w-5 h-5 text-foreground" />
           </button>
         </div>
 
+        {/* Indicador de número de imágenes */}
         <p className="text-[11px] text-muted-foreground mt-4">
-          {isEn ? "Images" : "Imágenes"} {currentIndex + 1} - {((currentIndex + 2) % totalImages) + 1} {isEn ? "of" : "de"} {totalImages}
+          {isEn ? "Images" : "Imágenes"} {currentIndex + 1} - {currentIndex + visibleImages.length} {isEn ? "of" : "de"} {totalImages}
         </p>
 
       </div>
