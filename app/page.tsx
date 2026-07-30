@@ -152,6 +152,98 @@ function PageContent() {
         </div>
       </section>
 
+{/* ====== SECCIÓN DE ESTADÍSTICAS ====== */}
+      <section id="stats" className="py-20 md:py-28 px-6 bg-background border-t border-border/40">
+        <div className="max-w-6xl mx-auto text-center">
+          
+          {/* Encabezado */}
+          <p className="text-primary text-xs tracking-[0.25em] uppercase mb-3 font-semibold">
+            RESULTADOS
+          </p>
+          <h2 className="font-serif text-3xl md:text-5xl font-medium text-foreground tracking-tight mb-2">
+            Resultados Reales. Impacto Medible.
+          </h2>
+          <p className="text-muted-foreground text-sm md:text-base mb-14">
+            En los últimos 30 días
+          </p>
+
+          {/* Fila 1: Primeras 3 tarjetas de métricas */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 max-w-5xl mx-auto">
+            <div className="p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm hover:border-primary/30 transition-colors">
+              <span className="font-serif text-4xl md:text-5xl font-medium text-foreground block mb-2">
+                1.403.552+
+              </span>
+              <span className="text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
+                VISUALIZACIONES ORGÁNICAS
+              </span>
+            </div>
+
+            <div className="p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm hover:border-primary/30 transition-colors">
+              <span className="font-serif text-4xl md:text-5xl font-medium text-foreground block mb-2">
+                110.509+
+              </span>
+              <span className="text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
+                CUENTAS ALCANZADAS
+              </span>
+            </div>
+
+            <div className="p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm hover:border-primary/30 transition-colors">
+              <span className="font-serif text-4xl md:text-5xl font-medium text-foreground block mb-2">
+                85,8%
+              </span>
+              <span className="text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
+                AUDIENCIA NUEVA
+              </span>
+            </div>
+          </div>
+
+          {/* Fila 2: Últimas 2 tarjetas de métricas */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto mb-20">
+            <div className="p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm hover:border-primary/30 transition-colors">
+              <span className="font-serif text-4xl md:text-5xl font-medium text-foreground block mb-2">
+                0% Ads
+              </span>
+              <span className="text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
+                INVERSIÓN EN ANUNCIOS
+              </span>
+            </div>
+
+            <div className="p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm hover:border-primary/30 transition-colors">
+              <span className="font-serif text-4xl md:text-5xl font-medium text-foreground block mb-2">
+                +2776%
+              </span>
+              <span className="text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
+                CRECIMIENTO EN ALCANCE
+              </span>
+            </div>
+          </div>
+
+          {/* Subtítulo Evidencia Visual */}
+          <p className="text-primary text-xs tracking-[0.25em] uppercase mb-10 font-semibold">
+            EVIDENCIA VISUAL
+          </p>
+
+          {/* Galería de Capturas de Instagram (Tus 5 fotos: stats1.jpg - stats5.jpg) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {["stats1", "stats2", "stats3", "stats4", "stats5"].map((name, index) => (
+              <div 
+                key={index} 
+                className="relative aspect-[9/19] rounded-2xl overflow-hidden border border-border/60 shadow-md hover:scale-[1.02] transition-transform duration-300"
+              >
+                <Image
+                  src={`/${name}.jpg`}
+                  alt={`Estadística ${index + 1}`}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+      {/* ====== FIN SECCIÓN DE ESTADÍSTICAS ====== */}
+      
       {/* Destinations Section */}
       <section id="destinations" className="py-20 md:py-28 px-6 bg-secondary/30">
         <div className="max-w-7xl mx-auto">
