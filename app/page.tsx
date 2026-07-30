@@ -95,52 +95,52 @@ function StatsSection() {
           {isEn ? "In the last 30 days" : "En los últimos 30 días"}
         </p>
 
-        {/* Tarjetas de métricas compactas */}
+        {/* Tarjetas con los nuevos datos actualizados */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 mb-2.5 max-w-3xl mx-auto">
-          <div className="py-2.5 px-3 rounded-lg border bg-card/30">
+          <div className="py-2.5 px-3 rounded-lg border bg-card/30 shadow-2xs">
             <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
-              1.403.552+
+              5,796,984+
             </span>
             <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
-              {isEn ? "ORGANIC VIEWS" : "VISUALIZACIONES ORGÁNICAS"}
+              {isEn ? "VIEWS" : "VISUALIZACIONES"}
             </span>
           </div>
 
-          <div className="py-2.5 px-3 rounded-lg border bg-card/30">
+          <div className="py-2.5 px-3 rounded-lg border bg-card/30 shadow-2xs">
             <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
-              110.509+
+              3,232,066+
             </span>
             <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
               {isEn ? "ACCOUNTS REACHED" : "CUENTAS ALCANZADAS"}
             </span>
           </div>
 
-          <div className="py-2.5 px-3 rounded-lg border bg-card/30">
+          <div className="py-2.5 px-3 rounded-lg border bg-card/30 shadow-2xs">
             <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
-              85,8%
+              561,067+
             </span>
             <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
-              {isEn ? "NEW AUDIENCE" : "AUDIENCIA NUEVA"}
+              {isEn ? "INTERACTIONS" : "INTERACCIONES"}
             </span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-w-sm mx-auto mb-8">
-          <div className="py-2.5 px-3 rounded-lg border bg-card/30">
+          <div className="py-2.5 px-3 rounded-lg border bg-card/30 shadow-2xs">
             <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
-              0% Ads
+              134,583
             </span>
             <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
-              {isEn ? "ADS INVESTMENT" : "INVERSIÓN EN ANUNCIOS"}
+              {isEn ? "TOTAL FOLLOWERS" : "SEGUIDORES TOTALES"}
             </span>
           </div>
 
-          <div className="py-2.5 px-3 rounded-lg border bg-card/30">
+          <div className="py-2.5 px-3 rounded-lg border bg-card/30 shadow-2xs">
             <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
-              +2776%
+              +1,316
             </span>
             <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
-              {isEn ? "REACH GROWTH" : "CRECIMIENTO EN ALCANCE"}
+              {isEn ? "NET FOLLOWERS" : "SEGUIDORES NETOS"}
             </span>
           </div>
         </div>
@@ -150,12 +150,12 @@ function StatsSection() {
           {isEn ? "VISUAL EVIDENCE" : "EVIDENCIA VISUAL"}
         </p>
 
-        {/* Carrusel con imágenes ajustadas para mostrar bordes completos sin cortes */}
+        {/* Carrusel con ajuste de borde limpio */}
         <div className="relative max-w-5xl mx-auto flex items-center justify-center gap-3">
           <button
             onClick={handlePrev}
             type="button"
-            className="p-2.5 rounded-full border bg-background shadow-sm hover:bg-accent transition-colors z-10 flex-shrink-0"
+            className="p-2.5 rounded-full border bg-background shadow-xs hover:bg-accent transition-colors z-10 flex-shrink-0"
             aria-label="Anterior"
           >
             <ChevronLeft className="w-5 h-5 text-foreground" />
@@ -165,13 +165,13 @@ function StatsSection() {
             {visibleImages.map((src, idx) => (
               <div 
                 key={idx} 
-                className="relative aspect-[9/19] rounded-2xl overflow-hidden border shadow-sm bg-card/10"
+                className="relative aspect-[9/18.5] rounded-2xl overflow-hidden border border-border/80 shadow-md bg-black"
               >
                 <Image
                   src={src}
                   alt={`Estadística ${idx + 1}`}
                   fill
-                  className="object-contain p-1"
+                  className="object-cover rounded-2xl"
                 />
               </div>
             ))}
@@ -180,7 +180,7 @@ function StatsSection() {
           <button
             onClick={handleNext}
             type="button"
-            className="p-2.5 rounded-full border bg-background shadow-sm hover:bg-accent transition-colors z-10 flex-shrink-0"
+            className="p-2.5 rounded-full border bg-background shadow-xs hover:bg-accent transition-colors z-10 flex-shrink-0"
             aria-label="Siguiente"
           >
             <ChevronRight className="w-5 h-5 text-foreground" />
