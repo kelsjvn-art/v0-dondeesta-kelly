@@ -81,91 +81,91 @@ function StatsSection() {
   ]
 
   return (
-    <section id="stats" className="py-12 md:py-16 px-6 bg-background">
-      <div className="max-w-5xl mx-auto text-center">
+    <section id="stats" className="py-8 md:py-10 px-6 bg-background">
+      <div className="max-w-4xl mx-auto text-center">
         
-        {/* Encabezado */}
-        <p className="text-primary text-xs tracking-[0.2em] uppercase mb-2 font-medium">
+        {/* Encabezado con márgenes muy reducidos */}
+        <p className="text-primary text-[10px] tracking-[0.2em] uppercase mb-1 font-medium">
           {isEn ? "RESULTS" : "RESULTADOS"}
         </p>
-        <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-medium text-foreground tracking-tight mb-2">
+        <h2 className="font-serif text-2xl md:text-4xl font-medium text-foreground tracking-tight mb-1">
           {isEn ? "Real Results. Measurable Impact." : "Resultados Reales. Impacto Medible."}
         </h2>
-        <p className="text-muted-foreground text-sm mb-8">
+        <p className="text-muted-foreground text-xs mb-4">
           {isEn ? "In the last 30 days" : "En los últimos 30 días"}
         </p>
 
-        {/* Tarjetas compactas */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3 max-w-4xl mx-auto">
-          <div className="py-3 px-4 rounded-xl border bg-card/30">
-            <span className="font-serif text-2xl font-medium text-foreground block mb-0.5">
+        {/* Tarjetas ultra-compactas */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2 mb-2 max-w-3xl mx-auto">
+          <div className="py-2 px-3 rounded-lg border bg-card/30">
+            <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
               1.403.552+
             </span>
-            <span className="text-[10px] tracking-wider uppercase text-muted-foreground">
+            <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
               {isEn ? "ORGANIC VIEWS" : "VISUALIZACIONES ORGÁNICAS"}
             </span>
           </div>
 
-          <div className="py-3 px-4 rounded-xl border bg-card/30">
-            <span className="font-serif text-2xl font-medium text-foreground block mb-0.5">
+          <div className="py-2 px-3 rounded-lg border bg-card/30">
+            <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
               110.509+
             </span>
-            <span className="text-[10px] tracking-wider uppercase text-muted-foreground">
+            <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
               {isEn ? "ACCOUNTS REACHED" : "CUENTAS ALCANZADAS"}
             </span>
           </div>
 
-          <div className="py-3 px-4 rounded-xl border bg-card/30">
-            <span className="font-serif text-2xl font-medium text-foreground block mb-0.5">
+          <div className="py-2 px-3 rounded-lg border bg-card/30">
+            <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
               85,8%
             </span>
-            <span className="text-[10px] tracking-wider uppercase text-muted-foreground">
+            <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
               {isEn ? "NEW AUDIENCE" : "AUDIENCIA NUEVA"}
             </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-w-md mx-auto mb-10">
-          <div className="py-3 px-4 rounded-xl border bg-card/30">
-            <span className="font-serif text-2xl font-medium text-foreground block mb-0.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-w-sm mx-auto mb-6">
+          <div className="py-2 px-3 rounded-lg border bg-card/30">
+            <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
               0% Ads
             </span>
-            <span className="text-[10px] tracking-wider uppercase text-muted-foreground">
+            <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
               {isEn ? "ADS INVESTMENT" : "INVERSIÓN EN ANUNCIOS"}
             </span>
           </div>
 
-          <div className="py-3 px-4 rounded-xl border bg-card/30">
-            <span className="font-serif text-2xl font-medium text-foreground block mb-0.5">
+          <div className="py-2 px-3 rounded-lg border bg-card/30">
+            <span className="font-serif text-lg md:text-xl font-medium text-foreground block mb-0.5">
               +2776%
             </span>
-            <span className="text-[10px] tracking-wider uppercase text-muted-foreground">
+            <span className="text-[9px] tracking-wider uppercase text-muted-foreground block">
               {isEn ? "REACH GROWTH" : "CRECIMIENTO EN ALCANCE"}
             </span>
           </div>
         </div>
 
         {/* Subtítulo Evidencia Visual */}
-        <p className="text-primary text-xs tracking-[0.2em] uppercase mb-6 font-medium">
+        <p className="text-primary text-[10px] tracking-[0.2em] uppercase mb-4 font-medium">
           {isEn ? "VISUAL EVIDENCE" : "EVIDENCIA VISUAL"}
         </p>
 
-        {/* Carrusel de Imágenes Next/Image */}
-        <div className="relative max-w-4xl mx-auto flex items-center justify-center gap-3">
+        {/* Carrusel de Imágenes */}
+        <div className="relative max-w-3xl mx-auto flex items-center justify-center gap-2">
           <button
             onClick={handlePrev}
             type="button"
-            className="p-2 rounded-full border bg-background shadow-sm hover:bg-accent transition-colors z-10 flex-shrink-0"
+            className="p-1.5 rounded-full border bg-background shadow-xs hover:bg-accent transition-colors z-10 flex-shrink-0"
             aria-label="Anterior"
           >
-            <ChevronLeft className="w-5 h-5 text-foreground" />
+            <ChevronLeft className="w-4 h-4 text-foreground" />
           </button>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
             {visibleImages.map((src, idx) => (
               <div 
                 key={idx} 
-                className="relative aspect-[9/18.5] rounded-2xl overflow-hidden border shadow-sm"
+                className="relative aspect-[9/18.5] rounded-xl overflow-hidden border shadow-xs"
               >
                 <Image
                   src={src}
@@ -180,14 +180,14 @@ function StatsSection() {
           <button
             onClick={handleNext}
             type="button"
-            className="p-2 rounded-full border bg-background shadow-sm hover:bg-accent transition-colors z-10 flex-shrink-0"
+            className="p-1.5 rounded-full border bg-background shadow-xs hover:bg-accent transition-colors z-10 flex-shrink-0"
             aria-label="Siguiente"
           >
-            <ChevronRight className="w-5 h-5 text-foreground" />
+            <ChevronRight className="w-4 h-4 text-foreground" />
           </button>
         </div>
 
-        <p className="text-[11px] text-muted-foreground mt-4">
+        <p className="text-[10px] text-muted-foreground mt-3">
           {isEn ? "Images" : "Imágenes"} {currentIndex + 1} - {((currentIndex + 2) % totalImages) + 1} {isEn ? "of" : "de"} {totalImages}
         </p>
 
