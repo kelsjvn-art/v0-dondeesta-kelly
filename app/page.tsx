@@ -1,10 +1,11 @@
 "use client"
 
+import { useState } from "react"
 import { CollaborationCard } from "@/components/collaboration-card"
 import { Navigation } from "@/components/navigation"
 import { BrandsSection } from "@/components/brands-section"
 import { LanguageProvider, useLanguage } from "@/lib/language-context"
-import { MapPin, Mail, Instagram } from "lucide-react"
+import { MapPin, Mail, Instagram, ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
 
 // All images organized by section — each image used only once
@@ -47,6 +48,158 @@ const images = {
     "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-03-10%20at%202.19.37%20PM-E14XHgN3s2pXwnLKi8ulSIv0zVzVYT.jpeg",
     "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-03-10%20at%202.19.37%20PM%20%281%29-bqD2MU0XiNPi9jETk1ErjGcI5E8vZa.jpeg",
   ],
+}
+
+// Sub-componente interactivo para el carrusel de estadísticas
+function StatsCarouselSection() {
+  const [currentIndex, setCurrentIndex] = useState(0)
+
+  // Nombres exactos de las imágenes en public/
+  const statsImages = [
+    "/stats 1.jpeg",
+    "/stats 2.jpeg",
+    "/stats 3.jpeg",
+    "/stats 4.jpeg",
+    "/stats 5.jpeg",
+  ]
+
+  const totalImages = statsImages.length
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev === 0 ? totalImages - 1 : prev - 1))
+  }
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev === totalImages - 1 ? 0 : prev + 1))
+  }
+
+  // Muestra 3 fotos continuas
+  const visibleImages = [
+    statsImages[currentIndex % totalImages],
+    statsImages[(currentIndex + 1) % totalImages],
+    statsImages[(currentIndex + 2) % totalImages],
+  ]
+
+  return (
+    <section id="stats" className="py-20 md:py-28 px-6 bg-background border-t border-border/40">
+      <div className="max-w-6xl mx-auto text-center">
+        
+        {/* Encabezado */}
+        <p className="text-primary text-xs tracking-[0.25em] uppercase mb-3 font-semibold">
+          RESULTADOS
+        </p>
+        <h2 className="font-serif text-3xl md:text-5xl font-medium text-foreground tracking-tight mb-2">
+          Resultados Reales. Impacto Medible.
+        </h2>
+        <p className="text-muted-foreground text-sm md:text-base mb-14">
+          En los últimos 30 días
+        </p>
+
+        {/* Fila 1: Tarjetas superiores */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 max-w-5xl mx-auto">
+          <div className="p-6 md:p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm">
+            <span className="font-serif text-3xl md:text-5xl font-medium text-foreground block mb-2">
+              1.403.552+
+            </span>
+            <span className="text-[10px] md:text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
+              VISUALIZACIONES ORGÁNICAS
+            </span>
+          </div>
+
+          <div className="p-6 md:p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm">
+            <span className="font-serif text-3xl md:text-5xl font-medium text-foreground block mb-2">
+              110.509+
+            </span>
+            <span className="text-[10px] md:text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
+              CUENTAS ALCANZADAS
+            </span>
+          </div>
+
+          <div className="p-6 md:p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm">
+            <span className="font-serif text-3xl md:text-5xl font-medium text-foreground block mb-2">
+              85,8%
+            </span>
+            <span className="text-[10px] md:text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
+              AUDIENCIA NUEVA
+            </span>
+          </div>
+        </div>
+
+        {/* Fila 2: Tarjetas inferiores */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto mb-20">
+          <div className="p-6 md:p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm">
+            <span className="font-serif text-3xl md:text-5xl font-medium text-foreground block mb-2">
+              0% Ads
+            </span>
+            <span className="text-[10px] md:text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
+              INVERSIÓN EN ANUNCIOS
+            </span>
+          </div>
+
+          <div className="p-6 md:p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm">
+            <span className="font-serif text-3xl md:text-5xl font-medium text-foreground block mb-2">
+              +2776%
+            </span>
+            <span className="text-[10px] md:text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
+              CRECIMIENTO EN ALCANCE
+            </span>
+          </div>
+        </div>
+
+        {/* Subtítulo Evidencia Visual */}
+        <p className="text-primary text-xs tracking-[0.25em] uppercase mb-10 font-semibold">
+          EVIDENCIA VISUAL
+        </p>
+
+        {/* Carrusel Deslizable */}
+        <div className="relative max-w-5xl mx-auto flex items-center justify-center gap-3 md:gap-6">
+          
+          {/* Botón Izquierda */}
+          <button
+            onClick={handlePrev}
+            type="button"
+            className="p-3 rounded-full border border-border bg-background/80 shadow-md hover:bg-accent transition-colors z-10 flex-shrink-0"
+            aria-label="Anterior"
+          >
+            <ChevronLeft className="w-5 h-5 text-foreground" />
+          </button>
+
+          {/* Grid de 3 Fotos Visibles Ajustadas */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 w-full">
+            {visibleImages.map((src, idx) => (
+              <div 
+                key={idx} 
+                className="relative rounded-2xl overflow-hidden border border-border/60 shadow-md bg-muted/10 h-[360px] md:h-[440px] flex items-center justify-center"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={src}
+                  alt={`Estadística Instagram ${idx + 1}`}
+                  className="w-full h-full object-cover rounded-2xl"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Botón Derecha */}
+          <button
+            onClick={handleNext}
+            type="button"
+            className="p-3 rounded-full border border-border bg-background/80 shadow-md hover:bg-accent transition-colors z-10 flex-shrink-0"
+            aria-label="Siguiente"
+          >
+            <ChevronRight className="w-5 h-5 text-foreground" />
+          </button>
+        </div>
+
+        {/* Indicador de navegación */}
+        <p className="text-xs text-muted-foreground mt-6 tracking-wide">
+          Imágenes {currentIndex + 1} - {((currentIndex + 2) % totalImages) + 1} de {totalImages}
+        </p>
+
+      </div>
+    </section>
+  )
 }
 
 function PageContent() {
@@ -143,7 +296,8 @@ function PageContent() {
                 {t("about.description")
                   .split("\n")
                   .map((paragraph, i) => (
-<p key={i} className="text-muted-foreground text-lg md:text-xl leading-relaxed text-justify">                      {paragraph}
+                    <p key={i} className="text-muted-foreground text-lg md:text-xl leading-relaxed text-justify">
+                      {paragraph}
                     </p>
                   ))}
               </div>
@@ -152,98 +306,9 @@ function PageContent() {
         </div>
       </section>
 
-{/* ====== SECCIÓN DE ESTADÍSTICAS ====== */}
-      <section id="stats" className="py-20 md:py-28 px-6 bg-background border-t border-border/40">
-        <div className="max-w-6xl mx-auto text-center">
-          
-          {/* Encabezado */}
-          <p className="text-primary text-xs tracking-[0.25em] uppercase mb-3 font-semibold">
-            RESULTADOS
-          </p>
-          <h2 className="font-serif text-3xl md:text-5xl font-medium text-foreground tracking-tight mb-2">
-            Resultados Reales. Impacto Medible.
-          </h2>
-          <p className="text-muted-foreground text-sm md:text-base mb-14">
-            En los últimos 30 días
-          </p>
+      {/* ====== SECCIÓN DE ESTADÍSTICAS ====== */}
+      <StatsCarouselSection />
 
-          {/* Fila 1: Primeras 3 tarjetas de métricas */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 max-w-5xl mx-auto">
-            <div className="p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm hover:border-primary/30 transition-colors">
-              <span className="font-serif text-4xl md:text-5xl font-medium text-foreground block mb-2">
-                1.403.552+
-              </span>
-              <span className="text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
-                VISUALIZACIONES ORGÁNICAS
-              </span>
-            </div>
-
-            <div className="p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm hover:border-primary/30 transition-colors">
-              <span className="font-serif text-4xl md:text-5xl font-medium text-foreground block mb-2">
-                110.509+
-              </span>
-              <span className="text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
-                CUENTAS ALCANZADAS
-              </span>
-            </div>
-
-            <div className="p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm hover:border-primary/30 transition-colors">
-              <span className="font-serif text-4xl md:text-5xl font-medium text-foreground block mb-2">
-                85,8%
-              </span>
-              <span className="text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
-                AUDIENCIA NUEVA
-              </span>
-            </div>
-          </div>
-
-          {/* Fila 2: Últimas 2 tarjetas de métricas */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto mb-20">
-            <div className="p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm hover:border-primary/30 transition-colors">
-              <span className="font-serif text-4xl md:text-5xl font-medium text-foreground block mb-2">
-                0% Ads
-              </span>
-              <span className="text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
-                INVERSIÓN EN ANUNCIOS
-              </span>
-            </div>
-
-            <div className="p-8 rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm shadow-sm hover:border-primary/30 transition-colors">
-              <span className="font-serif text-4xl md:text-5xl font-medium text-foreground block mb-2">
-                +2776%
-              </span>
-              <span className="text-[11px] tracking-[0.15em] uppercase text-muted-foreground font-medium">
-                CRECIMIENTO EN ALCANCE
-              </span>
-            </div>
-          </div>
-
-          {/* Subtítulo Evidencia Visual */}
-          <p className="text-primary text-xs tracking-[0.25em] uppercase mb-10 font-semibold">
-            EVIDENCIA VISUAL
-          </p>
-
-          {/* Galería de Capturas de Instagram (Tus 5 fotos: stats1.jpg - stats5.jpg) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {["stats1", "stats2", "stats3", "stats4", "stats5"].map((name, index) => (
-              <div 
-                key={index} 
-                className="relative aspect-[9/19] rounded-2xl overflow-hidden border border-border/60 shadow-md hover:scale-[1.02] transition-transform duration-300"
-              >
-                <Image
-                  src={`/${name}.jpg`}
-                  alt={`Estadística ${index + 1}`}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-      {/* ====== FIN SECCIÓN DE ESTADÍSTICAS ====== */}
-      
       {/* Destinations Section */}
       <section id="destinations" className="py-20 md:py-28 px-6 bg-secondary/30">
         <div className="max-w-7xl mx-auto">
